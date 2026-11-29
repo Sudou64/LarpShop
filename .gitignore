@@ -1,0 +1,15 @@
+# Runtime caches (Nintendo CDN images, Mii pictures) and logs
+cache/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Plugin build output (the released larpshop.wps is kept)
+plugin/build/
+plugin/*.elf
+
+.claude/

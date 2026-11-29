@@ -1,0 +1,30 @@
+/* Styles for pages rebuilt for the offline copy (data03_01, buy01_01). They follow
+   the look of the dump's own pages: grey background, white rounded panels. */
+
+.pc-panel {
+  width: 1000px; margin: 24px auto 0; padding: 26px 34px; text-align: left;
+  background: #fff; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+.pc-title-head { display: table; width: 100%; }
+.pc-title-head .pc-icon { display: table-cell; width: 140px; vertical-align: middle; }
+.pc-title-head .pc-icon img { width: 128px; height: 128px; border-radius: 12px; box-shadow: 0 3px 10px 0 rgba(0,0,0,0.4); }
+.pc-title-head .pc-info { display: table-cell; vertical-align: middle; padding-left: 20px; }
+#contents_common .pc-title-head h2 { font-size: 30px; text-align: left; padding: 0; margin: 0 0 8px; }
+.pc-title-head p { font-size: 22px; color: #787878; margin: 4px 0; }
+.pc-title-head .pc-platform { color: #009ac7; }
+
+.pc-aoc-banner { display: block; margin: 24px auto 0; max-width: 1000px; border-radius: 12px; }
+.pc-aoc-desc { width: 1000px; margin: 20px auto 0; font-size: 24px; line-height: 1.5; text-align: left; color: #323232; }
+.pc-message {
+  width: 1000px; margin: 30px auto 40px; padding: 40px 34px; font-size: 27px; color: #787878;
+  background: #f0f0f0; border: 3px #fff solid; border-radius: 15px; text-align: center;
+}
+
+.pc-buy-table { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 26px; }
+.pc-buy-table th { width: 45%; padding: 14px 0; text-align: left; font-weight: normal; color: #787878; border-top: 2px #ddd solid; }
+.pc-buy-table td { padding: 14px 0; text-align: right; border-top: 2px #ddd solid; }
+.pc-notice { margin-top: 26px; padding: 20px 26px; font-size: 22px; line-height: 1.5; color: #6e4b00; background: #fff6d8; border-radius: 12px; }
+.pc-disabled-btn {
+  display: block; width: 600px; height: 76px; margin: 28px auto 0; line-height: 76px; font-size: 30px; text-align: center;
+  color: #a0a0a0; background: #e6e6e6; border-radius: 50px; box-shadow: 0 3px 10px 0 rgba(0,0,0,0.25);
+}
