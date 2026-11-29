@@ -1,5 +1,10 @@
 # Larpshop : The eShop experience revival
 
+| | |
+| --- | --- |
+| ![The eShop home page, "In the Spotlight This Week"](docs/screenshots/home.jpg) | ![Mario Kart 8's game page](docs/screenshots/game-page.jpg) |
+| ![The "Browse by Category" section](docs/screenshots/categories.jpg) | ![The charts, Recent Best Sellers](docs/screenshots/charts.jpg) |
+
 Nintendo eShop for Wii U closed on March 27, 2023. Larpshop brings back the experience of browsing the original eShop app thanks to the archives found in the internet
 
 - **The real interface.** Nintendo's own eShop web app with most it's pages and templates
