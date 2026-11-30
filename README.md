@@ -77,7 +77,19 @@ disk does not work, because the pages load their data with XHR.
 
 ### Trailers
 
-Trailers and all videos were removed from Nintendo's CDN, however archive still got them, so expect them to be implemented by next week as scraping the archive is really slow :( *we should also be kind to the server*
+Nintendo removed every eShop video from its CDN, but the Internet Archive's Wayback Machine kept most of
+them. Larpshop doesn't host any videos (the full set is about 1.9 TB). Instead, `run_wiiu.py` streams each
+one from the Wayback Machine while it plays, and nothing is stored on disk (see `wayback_video.py`).
+
+- **Game pages:** "Related Videos" is back: 1,248 videos on 662 games.
+- **Home → Videos:** 1,024 videos that belong to no game, such as Nintendo Directs, E3 trailers, Nintendo
+  Minute and the eShop's how-to videos.
+- **Search → Videos:** all 2,272 videos.
+
+The links between videos and games come from the shop's movie records as the Wayback Machine captured them
+in February 2022 (`tools/build_movies.py` builds `site/data/US/en/movies/`). The list of archived files is
+`data/wayback-videos/`. A video that hasn't been played before takes a few seconds to start. Videos only
+play through `run_wiiu.py`; `serve.py` doesn't stream them.
 
 
 ## Build the plugin

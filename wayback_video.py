@@ -37,6 +37,7 @@ CACHE_BYTES = 96 << 20   # recent chunks kept in memory
 NAME_RE = re.compile(r"^[0-9a-f]{64}\.(mp4|moflex)$")
 
 _index = None
+_index_stamp = None
 _index_lock = threading.Lock()
 _sizes = {}
 _cache = collections.OrderedDict()
@@ -51,12 +52,16 @@ def log(msg):
 
 
 def index():
-    """{"<hash>.<ext>": "<timestamp of the newest capture with status 200>"}"""
-    global _index
+    """{"<hash>.<ext>": "<timestamp of the newest capture with status 200>"}
+    Reloaded when pages are added or changed (tools/wayback_index.py can run alongside)."""
+    global _index, _index_stamp
+    paths = sorted(glob.glob(os.path.join(INDEX_DIR, "*.json")))
+    stamp = tuple((p, os.path.getmtime(p)) for p in paths)
     with _index_lock:
-        if _index is None:
+        if _index is None or stamp != _index_stamp:
+            _index_stamp = stamp
             best = {}
-            for path in sorted(glob.glob(os.path.join(INDEX_DIR, "*.json"))):
+            for path in paths:
                 with open(path, encoding="utf-8") as f:
                     rows = json.load(f)
                 for r in rows:

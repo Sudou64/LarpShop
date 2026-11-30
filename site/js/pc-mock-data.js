@@ -171,6 +171,27 @@
     return out;
   }
 
+  // ---------- videos (data/<region>/<lang>/movies/, built by tools/build_movies.py) ----------
+  // The home page's real "Videos" button (an empty collection named "Videos" from
+  // tools/build_catalog.py, id 9800 + its place in the layout) lists the videos with no game
+  // (Nintendo Directs, how-to videos, ...), streamed from the Wayback Machine.
+  function isVideosSection(c) { return !!c && c.name === "Videos" && !(c.titles && c.titles.length); }
+  function movieList() { return load("movies/list.json") || []; }
+  function gamelessMovies() { return movieList().filter(function (m) { return !m.g; }); }
+  function sortMovies(list, sort) {
+    if (sort === "name") return list.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    return list;  // "new" and the default: the list is already newest first
+  }
+  function movieContents(list, offset, limit) {
+    offset = parseInt(offset || 0, 10) || 0;
+    limit = parseInt(limit || 25, 10) || 25;
+    var slice = list.slice(offset, offset + limit);
+    return {
+      length: slice.length, offset: offset, total: list.length,
+      content: slice.map(function (m, k) { return { index: offset + k + 1, movie: m }; })
+    };
+  }
+
   // ---------- prices ----------
   // Nintendo's price server can't be scraped, so prices come from archived sources.
   // prices.json (tools/build_prices.py) holds only prices that are certain: exact eShop ID
@@ -315,6 +336,11 @@
     [/^samurai\/ws\/\w+\/directories$/, function () { return { directories: { catalog_id: 1, directory: homeDirectories() } }; }],
     [/^samurai\/ws\/\w+\/directory\/(~?\w+)$/, function (m, p) {
       var c = collection(m[1].replace("~", "")) || store().collections[0];
+      if (isVideosSection(c)) {
+        // component "movie": shelf01_01 lists videos (thumbnail, length, rating) instead of games
+        return { directory: { id: c.id, name: c.name, component: "movie",
+          contents: movieContents(sortMovies(gamelessMovies(), p.sort), p.offset, p.limit) } };
+      }
       var list = titlesFor(c.titles);
       if (p.sort && p.sort !== "non") list = sortTitles(list, p.sort);
       // No description: with one, shelf01_01 turns the category name into a tappable
@@ -373,7 +399,12 @@
     [/^samurai\/ws\/\w+\/languages$/, file("languages.json", { languages: {} })],
     [/^samurai\/ws\/\w+\/dictionary$/, function () { return { dictionary: {} }; }],
     [/^samurai\/ws\/\w+\/coupon\/\w+\/titles$/, function (m, p) { return { contents: contents([], p.offset, p.limit) }; }],
-    [/^samurai\/ws\/\w+\/movies$/, function (m, p) { return { contents: contents([], p.offset, p.limit) }; }],
+    // Search in "Videos" mode: every video, game or not, filtered by the search words.
+    [/^samurai\/ws\/\w+\/movies$/, function (m, p) {
+      var fw = String(p.freeword || "").toLowerCase(), list = movieList();
+      if (fw) list = list.filter(function (v) { return String(v.name).toLowerCase().indexOf(fw) !== -1; });
+      return { contents: movieContents(sortMovies(list, p.sort), p.offset, p.limit) };
+    }],
     [/^samurai\/ws\/\w+\/(titles|contents|search\w*)$/, function (m, p) { return { contents: contents(search(p), p.offset, p.limit) }; }]
   ];
 
